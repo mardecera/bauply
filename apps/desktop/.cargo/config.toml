@@ -1,0 +1,4 @@
+[alias]
+# Genera el instalador NSIS (asistente) en dist/
+# Requiere: cargo-packager + NSIS
+installer = "packager --release --formats nsis"

@@ -1,0 +1,50 @@
+# Proyecto raíz: aliases globales → apps/desktop
+# Uso: moon run root:run | root:build | root:test | root:check | root:installer
+id: 'root'
+
+workspace:
+  inheritedTasks:
+    include: []
+
+tasks:
+  run:
+    deps: ['desktop:run']
+    script: 'exit 0'
+    inputs: []
+    options:
+      cache: false
+      runInCI: false
+      outputStyle: 'none'
+
+  build:
+    deps: ['desktop:build']
+    script: 'exit 0'
+    inputs: []
+    options:
+      cache: false
+      outputStyle: 'none'
+
+  check:
+    deps: ['desktop:check']
+    script: 'exit 0'
+    inputs: []
+    options:
+      cache: false
+      outputStyle: 'none'
+
+  test:
+    deps: ['desktop:test']
+    script: 'exit 0'
+    inputs: []
+    options:
+      cache: false
+      outputStyle: 'none'
+
+  installer:
+    deps: ['desktop:installer']
+    script: 'exit 0'
+    inputs: []
+    options:
+      cache: false
+      runInCI: false
+      outputStyle: 'none'

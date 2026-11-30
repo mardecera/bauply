@@ -1,0 +1,12 @@
+# Workspace moon — monorepo Bauply
+# Nota: moon usa git para diffs/affected; sin .git hace fallback al workspace root
+# y las tareas básicas (run/build/test/check) funcionan igual.
+
+projects:
+  root: '.'
+  desktop: 'apps/desktop'
+  app: 'apps/app'
+
+vcs:
+  defaultBranch: 'main'
+  provider: 'github'

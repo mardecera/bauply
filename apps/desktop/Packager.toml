@@ -1,0 +1,28 @@
+# Empaquetado Windows con asistente NSIS vía cargo-packager.
+# Uso: cargo installer
+# Requisitos: cargo install cargo-packager --locked  +  NSIS (winget install NSIS.NSIS)
+
+name = "bauply"
+product-name = "Bauply"
+identifier = "dev.bauply.musicplayer"
+version = "0.1.0"
+description = "Bauply — reproductor de música de escritorio"
+publisher = "Bauply"
+before-packaging-command = "cargo build --release"
+formats = ["nsis"]
+out-dir = "dist"
+binaries-dir = "target/release"
+category = "Music"
+icons = ["assets/bauply.ico", "assets/bauply.png"]
+
+[[binaries]]
+path = "bauply"
+main = true
+
+[nsis]
+# Solo usuario actual: sin UAC/admin.
+installer-mode = "currentUser"
+languages = ["Spanish", "English"]
+display-language-selector = true
+installer-icon = "assets/bauply.ico"
+appdata-paths = ["$APPDATA/bauply"]

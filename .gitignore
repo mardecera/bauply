@@ -1,0 +1,33 @@
+# Cargo (crate en apps/desktop y leftovers en raíz)
+**/target/
+**/dist/
+
+# moon
+.moon/cache
+.moon/docker
+
+# Android / Gradle (apps/app)
+**/build/
+**/.gradle/
+**/local.properties
+**/.idea/
+*.iml
+*.apk
+*.aab
+**/captures/
+
+# Node leftovers (si quedan)
+**/node_modules/
+**/.expo/
+**/web-build/
+**/expo-env.d.ts
+*.tsbuildinfo
+
+# Secretos, keystores y credenciales
+.env*
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*.pem
+*.p12

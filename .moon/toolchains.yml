@@ -1,0 +1,3 @@
+# Habilita la integración Rust/Cargo de moon (usa rustup/cargo del entorno).
+# No pinnea versión: respeta el toolchain local / rust-toolchain.toml si existe.
+rust: {}

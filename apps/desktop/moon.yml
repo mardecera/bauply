@@ -1,0 +1,70 @@
+# Crate del reproductor (Bauply).
+language: 'rust'
+layer: 'application'
+stack: 'frontend'
+
+env:
+  CARGO_TERM_COLOR: 'always'
+
+fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'assets/**/*'
+    - 'build.rs'
+    - 'Cargo.toml'
+    - 'Cargo.lock'
+    - 'Packager.toml'
+    - '.cargo/**/*'
+
+tasks:
+  run:
+    command: 'cargo run'
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      runInCI: false
+      outputStyle: 'stream'
+
+  build:
+    command: 'cargo build'
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
+
+  release:
+    command: 'cargo build --release'
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
+
+  check:
+    command: 'cargo check'
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
+
+  test:
+    command: 'cargo test'
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
+
+  # Equivalente a `cargo installer` (alias en .cargo/config.toml).
+  # Requiere: cargo-packager + NSIS.
+  installer:
+    command: 'cargo installer'
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      runInCI: false
+      outputStyle: 'stream'

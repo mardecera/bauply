@@ -1,0 +1,60 @@
+# App Android Kotlin — Bauply
+# En Windows moon ejecuta scripts vía PowerShell; usamos cmd /c gradlew.bat
+# para que los targets :app:… no se parseen como operadores.
+language: 'kotlin'
+layer: 'application'
+stack: 'frontend'
+
+fileGroups:
+  sources:
+    - 'app/src/**/*'
+    - 'app/build.gradle.kts'
+    - 'build.gradle.kts'
+    - 'settings.gradle.kts'
+    - 'gradle.properties'
+    - 'gradle/wrapper/**/*'
+
+tasks:
+  assembleDebug:
+    script: cmd /c "gradlew.bat :app:assembleDebug"
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
+
+  build:
+    script: cmd /c "gradlew.bat :app:assembleDebug"
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
+
+  install:
+    script: cmd /c "gradlew.bat :app:installDebug"
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      runInCI: false
+      outputStyle: 'stream'
+
+  run:
+    script: |
+      cmd /c "gradlew.bat :app:installDebug"
+      adb shell am start -n com.bauply.musicplayer/.MainActivity
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      runInCI: false
+      outputStyle: 'stream'
+
+  check:
+    script: cmd /c "gradlew.bat :app:compileDebugKotlin"
+    inputs:
+      - '@globs(sources)'
+    options:
+      cache: false
+      outputStyle: 'stream'
