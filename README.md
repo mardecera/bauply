@@ -123,11 +123,3 @@ Hay dos formas habituales de organizar código:
 2. **Crates en un workspace** — varios paquetes bajo `[workspace]`, cada uno con su `Cargo.toml`. Mejor cuando hay APIs públicas fuertes, builds independientes o equipos separados.
 
 **Este proyecto usa la opción 1** (un crate en `apps/desktop` con módulos `app`, `audio`, `library`, `settings`). moon orquesta las tareas; no hay Cargo workspace en la raíz todavía. Conviene pasar a workspace de Cargo si algún dominio (p. ej. audio o biblioteca) se reutiliza desde otra app o necesita versionarse por separado.
-
-## GitHub About
-
-Descripción (una línea):
-
-> Reproductor de música para escritorio (Rust) y Android (Kotlin).
-
-Topics: `music-player`, `rust`, `iced`, `kotlin`, `android`, `jetpack-compose`, `moonrepo`
